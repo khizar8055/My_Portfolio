@@ -1,27 +1,703 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Syne:wght@700;800&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: default !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --bg-primary: #080808;
+  --bg-card: #0f0f0f;
+  --bg-card-hover: #161616;
+  --border: #1c1c1c;
+  --border-bright: #2a2a2a;
+  --text-primary: #ffffff;
+  --text-secondary: #888888;
+  --text-muted: #444444;
+  --accent: #7c3aed;
+  --accent-bright: #8b5cf6;
+  --accent-glow: rgba(124, 58, 237, 0.15);
+}
+
+html,
+body {
+  background: radial-gradient(
+    ellipse at 20% 0%,
+    #0d0a1e 0%,
+    #080808 40%,
+    #000000 100%
+  );
+  color: var(--text-primary);
+  font-family: "Inter", sans-serif;
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: auto;
+  overflow-y: scroll;
+  scrollbar-width: thin;
+  scrollbar-color: #1a1a1a #000;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Syne", sans-serif;
+}
+
+body,
+p,
+span {
+  font-family: "Inter", sans-serif;
+}
+
+*::-webkit-scrollbar {
+  width: 4px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #000;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border-radius: 2px;
+}
+
+.will-animate {
+  will-change: transform, opacity;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.marquee-left {
+  animation: marquee-left 30s linear infinite;
+}
+
+.marquee-right {
+  animation: marquee-right 30s linear infinite;
+}
+
+.marquee-row:hover .marquee-pill {
+  opacity: 0.4;
+}
+
+.marquee-row .marquee-pill:hover {
+  opacity: 1;
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #8b5cf6 0%, #c084fc 50%, #e879f9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glow-border {
+  border: 1px solid var(--border);
+  box-shadow: 0 0 0 1px var(--border), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.page-fade-in {
+  animation: pageFadeIn 0.5s ease-out both;
+}
+
+.hire-ring {
+  animation: hirePulse 1.8s ease-out infinite;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hirePulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+.mealgo-3d-card {
+  transform-style: preserve-3d;
+  animation: mealgoCardIn 0.6s ease-out both;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transform: perspective(1200px) rotateX(0deg) rotateY(0deg) translateZ(0);
+  isolation: isolate;
+}
+
+.mealgo-3d-card:hover {
+  transform: perspective(1100px) rotateX(5deg) rotateY(-5deg) translateY(-8px);
+  box-shadow: 0 24px 44px rgba(0, 0, 0, 0.45);
+}
+
+.mealgo-3d-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(130deg, rgba(255, 208, 128, 0.25) 0%, rgba(255, 160, 64, 0.05) 38%, transparent 70%);
+  opacity: 0.55;
+  transition: opacity 0.35s ease;
+}
+
+.mealgo-3d-card:hover::before {
+  opacity: 0.85;
+}
+
+.mealgo-page-bg {
+  background: radial-gradient(circle at 15% 10%, #4a2408 0%, #1a0b04 45%, #070302 100%);
+}
+
+.mealgo-aurora {
+  position: absolute;
+  filter: blur(70px);
+  opacity: 0.45;
+  mix-blend-mode: screen;
+  animation: mealgoAuroraShift 11s ease-in-out infinite alternate;
+}
+
+.mealgo-aurora-a {
+  width: 44rem;
+  height: 20rem;
+  left: -12rem;
+  top: 8rem;
+  background: linear-gradient(120deg, rgba(255, 146, 45, 0.55), rgba(255, 200, 94, 0.2), rgba(70, 183, 255, 0.3));
+}
+
+.mealgo-aurora-b {
+  width: 40rem;
+  height: 24rem;
+  right: -10rem;
+  top: 18rem;
+  background: linear-gradient(120deg, rgba(255, 124, 26, 0.45), rgba(255, 91, 36, 0.25), rgba(64, 212, 170, 0.2));
+  animation-delay: 1.8s;
+}
+
+.mealgo-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(2px);
+  animation: mealgoFloatY 8s ease-in-out infinite;
+}
+
+.mealgo-orb-a {
+  width: 16rem;
+  height: 16rem;
+  left: 8%;
+  top: 58%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 180, 96, 0.35), rgba(255, 125, 0, 0.05));
+}
+
+.mealgo-orb-b {
+  width: 13rem;
+  height: 13rem;
+  right: 12%;
+  top: 12%;
+  background: radial-gradient(circle at 30% 30%, rgba(110, 201, 255, 0.26), rgba(42, 125, 255, 0.02));
+  animation-delay: 1.6s;
+}
+
+.mealgo-panel {
+  border: 1px solid rgba(255, 188, 132, 0.24);
+  background: linear-gradient(160deg, rgba(22, 11, 7, 0.82) 0%, rgba(11, 6, 4, 0.86) 100%);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36), inset 0 0 0 1px rgba(255, 214, 170, 0.05);
+  transform: perspective(1400px) translateZ(0);
+  transition: transform 0.45s ease, box-shadow 0.45s ease, border-color 0.35s ease;
+}
+
+.mealgo-panel:hover {
+  transform: perspective(1400px) translateY(-4px) rotateX(1deg);
+  border-color: rgba(255, 171, 92, 0.35);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 214, 170, 0.08);
+}
+
+.mealgo-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.mealgo-hero::after {
+  content: "";
+  position: absolute;
+  inset: -35% auto auto -10%;
+  width: 22rem;
+  height: 22rem;
+  background: radial-gradient(circle, rgba(255, 161, 76, 0.23), rgba(255, 161, 76, 0));
+  animation: mealgoGlowPulse 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.mealgo-title {
+  text-shadow: 0 8px 30px rgba(255, 153, 51, 0.18);
+}
+
+.mealgo-float {
+  animation: mealgoFloatY 7s ease-in-out infinite;
+}
+
+@keyframes mealgoAuroraShift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(28px, -18px, 0) scale(1.08);
+  }
+}
+
+@keyframes mealgoFloatY {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes mealgoGlowPulse {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0.2;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes mealgoCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.nexus-page-bg {
+  background: radial-gradient(circle at 12% 8%, #0b2e36 0%, #05161a 48%, #02090b 100%);
+}
+
+.nexus-aurora {
+  position: absolute;
+  filter: blur(68px);
+  opacity: 0.42;
+  mix-blend-mode: screen;
+  animation: nexusAuroraShift 12s ease-in-out infinite alternate;
+}
+
+.nexus-aurora-a {
+  width: 42rem;
+  height: 24rem;
+  left: -10rem;
+  top: 7rem;
+  background: linear-gradient(120deg, rgba(53, 222, 255, 0.5), rgba(119, 241, 255, 0.22), rgba(52, 255, 181, 0.2));
+}
+
+.nexus-aurora-b {
+  width: 38rem;
+  height: 22rem;
+  right: -9rem;
+  top: 22rem;
+  background: linear-gradient(120deg, rgba(124, 248, 255, 0.38), rgba(54, 180, 255, 0.25), rgba(29, 255, 222, 0.14));
+  animation-delay: 1.6s;
+}
+
+.nexus-orb {
+  position: absolute;
+  border-radius: 9999px;
+  animation: nexusFloatY 8.2s ease-in-out infinite;
+}
+
+.nexus-orb-a {
+  width: 14rem;
+  height: 14rem;
+  left: 10%;
+  top: 62%;
+  background: radial-gradient(circle at 35% 35%, rgba(102, 236, 255, 0.3), rgba(102, 236, 255, 0.02));
+}
+
+.nexus-orb-b {
+  width: 12rem;
+  height: 12rem;
+  right: 11%;
+  top: 14%;
+  background: radial-gradient(circle at 35% 35%, rgba(79, 255, 213, 0.25), rgba(79, 255, 213, 0.02));
+  animation-delay: 1.3s;
+}
+
+.nexus-panel {
+  border: 1px solid rgba(151, 242, 255, 0.24);
+  background: linear-gradient(160deg, rgba(8, 25, 30, 0.82) 0%, rgba(5, 14, 18, 0.88) 100%);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36), inset 0 0 0 1px rgba(168, 242, 255, 0.06);
+  transform: perspective(1400px) translateZ(0);
+  transition: transform 0.45s ease, box-shadow 0.45s ease, border-color 0.35s ease;
+}
+
+.nexus-panel:hover {
+  transform: perspective(1400px) translateY(-4px) rotateX(1deg);
+  border-color: rgba(146, 237, 255, 0.38);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(182, 249, 255, 0.1);
+}
+
+.nexus-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.nexus-hero::after {
+  content: "";
+  position: absolute;
+  inset: -30% auto auto -8%;
+  width: 20rem;
+  height: 20rem;
+  background: radial-gradient(circle, rgba(110, 242, 255, 0.26), rgba(110, 242, 255, 0));
+  animation: nexusGlowPulse 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.nexus-title {
+  text-shadow: 0 8px 30px rgba(114, 236, 255, 0.2);
+}
+
+.nexus-float {
+  animation: nexusFloatY 7.5s ease-in-out infinite;
+}
+
+.nexus-3d-card {
+  transform-style: preserve-3d;
+  animation: nexusCardIn 0.62s ease-out both;
+  transition: transform 0.42s ease, box-shadow 0.42s ease;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transform: perspective(1200px) rotateX(0deg) rotateY(0deg) translateZ(0);
+  isolation: isolate;
+}
+
+.nexus-3d-card:hover {
+  transform: perspective(1100px) rotateX(5deg) rotateY(5deg) translateY(-8px);
+  box-shadow: 0 24px 44px rgba(0, 0, 0, 0.48);
+}
+
+.nexus-3d-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(130deg, rgba(148, 241, 255, 0.24) 0%, rgba(91, 226, 255, 0.05) 35%, transparent 72%);
+  opacity: 0.55;
+  transition: opacity 0.35s ease;
+}
+
+.nexus-3d-card:hover::before {
+  opacity: 0.84;
+}
+
+.nexus-lightbox-shell {
+  animation: nexusLightboxIn 0.24s ease-out both;
+}
+
+@keyframes nexusAuroraShift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(26px, -20px, 0) scale(1.08);
+  }
+}
+
+@keyframes nexusFloatY {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes nexusGlowPulse {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0.2;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes nexusCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nexusLightboxIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.aura-page-bg {
+  background: radial-gradient(circle at 12% 8%, #0a3429 0%, #051a14 46%, #020b08 100%);
+}
+
+.aura-aurora {
+  position: absolute;
+  filter: blur(68px);
+  opacity: 0.42;
+  mix-blend-mode: screen;
+  animation: auraAuroraShift 12s ease-in-out infinite alternate;
+}
+
+.aura-aurora-a {
+  width: 44rem;
+  height: 24rem;
+  left: -10rem;
+  top: 8rem;
+  background: linear-gradient(125deg, rgba(92, 241, 195, 0.48), rgba(173, 255, 224, 0.2), rgba(99, 214, 255, 0.2));
+}
+
+.aura-aurora-b {
+  width: 40rem;
+  height: 23rem;
+  right: -10rem;
+  top: 22rem;
+  background: linear-gradient(125deg, rgba(120, 253, 211, 0.34), rgba(64, 201, 255, 0.22), rgba(128, 255, 229, 0.15));
+  animation-delay: 1.5s;
+}
+
+.aura-orb {
+  position: absolute;
+  border-radius: 9999px;
+  animation: auraFloatY 8s ease-in-out infinite;
+}
+
+.aura-orb-a {
+  width: 15rem;
+  height: 15rem;
+  left: 9%;
+  top: 60%;
+  background: radial-gradient(circle at 35% 35%, rgba(130, 255, 225, 0.28), rgba(130, 255, 225, 0.03));
+}
+
+.aura-orb-b {
+  width: 12rem;
+  height: 12rem;
+  right: 12%;
+  top: 14%;
+  background: radial-gradient(circle at 35% 35%, rgba(146, 246, 255, 0.25), rgba(146, 246, 255, 0.03));
+  animation-delay: 1.2s;
+}
+
+.aura-panel {
+  border: 1px solid rgba(166, 255, 225, 0.22);
+  background: linear-gradient(160deg, rgba(8, 25, 20, 0.82) 0%, rgba(5, 15, 11, 0.88) 100%);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36), inset 0 0 0 1px rgba(190, 255, 237, 0.06);
+  transform: perspective(1400px) translateZ(0);
+  transition: transform 0.45s ease, box-shadow 0.45s ease, border-color 0.35s ease;
+}
+
+.aura-panel:hover {
+  transform: perspective(1400px) translateY(-4px) rotateX(1deg);
+  border-color: rgba(171, 255, 229, 0.38);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(197, 255, 239, 0.1);
+}
+
+.aura-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.aura-hero::after {
+  content: "";
+  position: absolute;
+  inset: -30% auto auto -8%;
+  width: 20rem;
+  height: 20rem;
+  background: radial-gradient(circle, rgba(129, 255, 221, 0.26), rgba(129, 255, 221, 0));
+  animation: auraGlowPulse 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.aura-title {
+  text-shadow: 0 8px 30px rgba(120, 255, 218, 0.2);
+}
+
+.aura-float {
+  animation: auraFloatY 7.5s ease-in-out infinite;
+}
+
+.aura-3d-card {
+  transform-style: preserve-3d;
+  animation: auraCardIn 0.62s ease-out both;
+  transition: transform 0.42s ease, box-shadow 0.42s ease;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transform: perspective(1200px) rotateX(0deg) rotateY(0deg) translateZ(0);
+  isolation: isolate;
+}
+
+.aura-3d-card:hover {
+  transform: perspective(1100px) rotateX(5deg) rotateY(-5deg) translateY(-8px);
+  box-shadow: 0 24px 44px rgba(0, 0, 0, 0.48);
+}
+
+.aura-3d-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(130deg, rgba(182, 255, 236, 0.24) 0%, rgba(105, 240, 206, 0.06) 36%, transparent 72%);
+  opacity: 0.56;
+  transition: opacity 0.35s ease;
+}
+
+.aura-3d-card:hover::before {
+  opacity: 0.84;
+}
+
+.aura-lightbox-shell {
+  animation: auraLightboxIn 0.24s ease-out both;
+}
+
+@keyframes auraAuroraShift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(24px, -18px, 0) scale(1.08);
+  }
+}
+
+@keyframes auraFloatY {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes auraGlowPulse {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0.2;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes auraCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes auraLightboxIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
