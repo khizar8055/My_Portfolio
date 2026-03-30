@@ -605,13 +605,6 @@ export default function HeroSection() {
 
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 md:grid-cols-[60%_40%] md:gap-10 lg:gap-12">
         <div className="relative">
-          <div
-            data-hero-badge
-            className="mb-8 inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-4 py-2 text-xs font-semibold tracking-[0.15em] text-cyan-200"
-          >
-            OPEN TO OPPORTUNITIES
-          </div>
-
           <h1 className="space-y-1.5" aria-label="I build cross-platform products that ship">
             {headlineLines.map((line, lineIndex) => {
               const lineClass =
