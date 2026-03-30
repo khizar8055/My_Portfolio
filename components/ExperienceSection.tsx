@@ -170,7 +170,7 @@ function TimelineCard({ item }: { item: TimelineCardData }) {
   const colorClass = colorMap[config.color] || "violet-500";
 
   return (
-    <div className="relative pl-20 mb-12">
+    <div className="relative pl-6 mb-8 sm:pl-20 sm:mb-12">
       {/* Animated dot */}
       <div
         ref={dotRef}
@@ -222,7 +222,7 @@ function TimelineCard({ item }: { item: TimelineCardData }) {
         </div>
 
         {/* Title & subtitle */}
-        <h3 className="text-xl md:text-2xl font-bold text-white">
+        <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white">
           {item.title}
         </h3>
         {item.subtitle && (
@@ -364,19 +364,19 @@ export default function ExperienceSection() {
   }, []);
 
   return (
-    <section id="experience" ref={sectionRef} className="px-6 py-24 md:px-10 md:py-32">
+    <section id="experience" ref={sectionRef} className="px-4 sm:px-6 py-20 md:px-10 md:py-32">
       <div className="mx-auto max-w-7xl">
         
         {/* Header */}
-        <div ref={headingRef} className="mb-16">
+        <div ref={headingRef} className="mb-12 sm:mb-16">
           <p className="text-xs uppercase tracking-[0.2em] text-white/50 font-semibold">
             PROFESSIONAL JOURNEY
           </p>
-          <h2 className="mt-3 text-5xl sm:text-6xl md:text-7xl font-black 
+          <h2 className="mt-2 sm:mt-3 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black 
             text-white leading-tight" style={{ fontFamily: "Syne, sans-serif" }}>
             Experience & Education
           </h2>
-          <p className="mt-4 text-sm text-white/60 max-w-2xl">
+          <p className="mt-3 sm:mt-4 text-xs sm:text-sm text-white/60 max-w-2xl">
             Professional and academic timeline based on my current CV.
           </p>
         </div>

@@ -291,7 +291,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" ref={sectionRef} className="relative px-6 py-24 md:px-10 md:py-32">
+    <section id="contact" ref={sectionRef} className="relative px-4 sm:px-6 py-20 md:px-10 md:py-32">
       <div
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
@@ -300,8 +300,8 @@ export default function ContactSection() {
         }}
       />
       <div className="mx-auto max-w-7xl">
-        <div ref={headingRef} className="mb-16">
-          <h2 className="text-[clamp(46px,8vw,96px)] font-black uppercase leading-[0.9] tracking-[-0.03em] text-white">
+        <div ref={headingRef} className="mb-12 sm:mb-16">
+          <h2 className="text-[clamp(36px,7vw,96px)] font-black uppercase leading-[0.9] tracking-[-0.03em] text-white">
             {headingLines.map((line, lineIndex) => (
               <div key={line} className="overflow-hidden">
                 {line.split("").map((char, charIndex) => (
@@ -322,12 +322,12 @@ export default function ContactSection() {
             ))}
           </h2>
 
-          <p className="mt-4 max-w-2xl text-sm text-white/65">
+          <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm text-white/65">
             Have an idea, product brief, or scaling challenge? Send details and I will respond with a practical plan and timeline.
           </p>
         </div>
 
-        <div ref={cardsRef} className="mb-10 grid grid-cols-1 gap-4 md:mb-14 md:grid-cols-3">
+        <div ref={cardsRef} className="mb-8 grid grid-cols-1 gap-3 sm:gap-4 md:mb-14 md:grid-cols-3">
           {contactCards.map((card) => (
             <a
               key={card.id}
@@ -338,7 +338,7 @@ export default function ContactSection() {
               data-magnetic
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
-              className="group relative overflow-hidden rounded-2xl border border-cyan-400/25 bg-[#08141d] p-5 transition-colors duration-300 hover:border-cyan-300/60"
+              className="group relative overflow-hidden rounded-xl sm:rounded-2xl border border-cyan-400/25 bg-[#08141d] p-3 sm:p-5 transition-colors duration-300 hover:border-cyan-300/60"
               style={{ transition: "transform 0.15s ease" }}
             >
               <div
@@ -364,15 +364,15 @@ export default function ContactSection() {
           ))}
         </div>
 
-        <form ref={formRef} onSubmit={handleSubmit} aria-busy={isLoading} className="rounded-2xl border border-cyan-400/25 bg-[#091621] p-6 md:p-8">
-          <h3 className="mb-6 text-2xl font-black text-white" style={{ fontFamily: "Syne, sans-serif" }}>
+        <form ref={formRef} onSubmit={handleSubmit} aria-busy={isLoading} className="rounded-xl sm:rounded-2xl border border-cyan-400/25 bg-[#091621] p-4 sm:p-6 md:p-8">
+          <h3 className="mb-4 sm:mb-6 text-lg sm:text-2xl font-black text-white" style={{ fontFamily: "Syne, sans-serif" }}>
             Send Me A Message
           </h3>
 
-          <div className="grid grid-cols-1 gap-6">
+          <div className="grid grid-cols-1 gap-4 sm:gap-6">
             <div>
-              <label htmlFor="name" className="mb-2 block text-sm font-semibold text-white/85">
-                Full Name *
+              <label htmlFor="name" className="mb-1.5 block text-xs sm:text-sm font-semibold text-white/85 uppercase tracking-wide">
+                Full Name
               </label>
               <input
                 id="name"
@@ -389,7 +389,7 @@ export default function ContactSection() {
                 placeholder="Your name"
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? "name-error" : undefined}
-                className={`w-full border-0 border-b-2 bg-transparent pb-3 text-sm text-white outline-none transition-colors duration-300 placeholder:text-white/40 ${
+                className={`w-full border-0 border-b-2 bg-transparent pb-2 sm:pb-3 text-xs sm:text-sm text-white outline-none transition-colors duration-300 placeholder:text-white/40 ${
                   errors.name
                     ? "border-red-500/70 focus:border-red-500"
                     : "border-white/20 focus:border-cyan-300"
@@ -403,8 +403,8 @@ export default function ContactSection() {
             </div>
 
             <div>
-              <label htmlFor="email" className="mb-2 block text-sm font-semibold text-white/85">
-                Email Address *
+              <label htmlFor="email" className="mb-1.5 block text-xs sm:text-sm font-semibold text-white/85 uppercase tracking-wide">
+                Email Address
               </label>
               <input
                 id="email"
@@ -421,7 +421,7 @@ export default function ContactSection() {
                 placeholder="your@email.com"
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? "email-error" : undefined}
-                className={`w-full border-0 border-b-2 bg-transparent pb-3 text-sm text-white outline-none transition-colors duration-300 placeholder:text-white/40 ${
+                className={`w-full border-0 border-b-2 bg-transparent pb-2 sm:pb-3 text-xs sm:text-sm text-white outline-none transition-colors duration-300 placeholder:text-white/40 ${
                   errors.email
                     ? "border-red-500/70 focus:border-red-500"
                     : "border-white/20 focus:border-cyan-300"
@@ -435,8 +435,8 @@ export default function ContactSection() {
             </div>
 
             <div>
-              <label htmlFor="message" className="mb-2 block text-sm font-semibold text-white/85">
-                Message *
+              <label htmlFor="message" className="mb-1.5 block text-xs sm:text-sm font-semibold text-white/85 uppercase tracking-wide">
+                Message
               </label>
               <textarea
                 id="message"
@@ -454,7 +454,7 @@ export default function ContactSection() {
                 placeholder="Tell me about your project goals and timeline..."
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "message-error" : "message-count"}
-                className={`w-full resize-none border-0 border-b-2 bg-transparent pb-3 text-sm text-white outline-none transition-colors duration-300 placeholder:text-white/40 ${
+                className={`w-full resize-none border-0 border-b-2 bg-transparent pb-2 sm:pb-3 text-xs sm:text-sm text-white outline-none transition-colors duration-300 placeholder:text-white/40 ${
                   errors.message
                     ? "border-red-500/70 focus:border-red-500"
                     : "border-white/20 focus:border-cyan-300"

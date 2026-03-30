@@ -224,7 +224,7 @@ function DeckCard({
         <div className="gradient-border absolute inset-0 rounded-2xl md:rounded-3xl" aria-hidden="true" />
         <div className="holo-overlay absolute inset-0" aria-hidden="true" />
 
-        <div className="relative z-10 grid min-h-[360px] grid-cols-1 items-center gap-7 px-5 py-7 md:min-h-[430px] md:px-10 md:py-9 lg:grid-cols-2 lg:gap-10">
+        <div className="relative z-10 grid min-h-[300px] grid-cols-1 items-center gap-5 px-4 py-5 sm:min-h-[360px] sm:gap-7 sm:px-5 sm:py-7 md:min-h-[430px] md:px-10 md:py-9 lg:grid-cols-2 lg:gap-10">
           <div data-card-content className="space-y-4 md:space-y-5">
             <p
               className="inline-flex rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.15em]"
@@ -509,19 +509,19 @@ export default function ProjectsSection() {
         }}
       />
 
-      <div ref={headingRef} className="sticky top-0 z-40 px-4 py-6 backdrop-blur-sm md:px-6 md:py-8">
+      <div ref={headingRef} className="sticky top-0 z-40 px-3 sm:px-4 py-4 sm:py-6 backdrop-blur-sm md:px-6 md:py-8">
         <div className="mx-auto max-w-6xl">
           <p data-heading-animate className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300/85">
             Portfolio
           </p>
           <h2
             data-heading-animate
-            className="mt-2 text-3xl font-black leading-tight text-white md:text-5xl"
+            className="mt-2 text-2xl sm:text-3xl font-black leading-tight text-white md:text-5xl"
             style={{ fontFamily: "Syne, sans-serif" }}
           >
             Featured Projects Deck
           </h2>
-          <p data-heading-animate className="mt-2 max-w-2xl text-sm text-slate-300/85">
+          <p data-heading-animate className="mt-2 max-w-2xl text-xs sm:text-sm text-slate-300/85">
             Scroll through a stacked project presentation with interactive glass cards and depth-driven motion.
           </p>
         </div>

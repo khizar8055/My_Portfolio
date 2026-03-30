@@ -148,39 +148,39 @@ export default function AboutSection() {
   }, []);
 
   return (
-    <section id="about" ref={sectionRef} className="px-6 py-24 md:px-10 md:py-32">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 md:grid-cols-2 md:gap-14">
+      <section id="about" ref={sectionRef} className="px-4 sm:px-6 py-20 md:px-10 md:py-32">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-6 sm:gap-8 md:grid-cols-2 md:gap-14">
         <article
           data-about-card
           className="rounded-3xl border border-white/10 bg-[#111111] p-6 transition-shadow duration-300 hover:shadow-[0_0_50px_rgba(99,102,241,0.2)] md:p-8"
         >
-          <p className="text-sm uppercase tracking-[0.2em] text-white/55">Developer Snapshot</p>
+          <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-white/55">Developer Snapshot</p>
 
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="mt-4 sm:mt-6 grid grid-cols-1 gap-3 sm:gap-4 sm:grid-cols-2">
             {stats.map((stat) => (
-              <div key={stat.label} data-stat-card className="rounded-2xl border border-white/10 bg-[#0f0f0f] p-4">
-                <p className="bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-3xl font-black text-transparent">{stat.value}</p>
-                <p className="mt-2 text-sm text-gray-300">{stat.label}</p>
+              <div key={stat.label} data-stat-card className="rounded-lg sm:rounded-2xl border border-white/10 bg-[#0f0f0f] p-3 sm:p-4">
+                <p className="bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-2xl sm:text-3xl font-black text-transparent">{stat.value}</p>
+                <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-gray-300">{stat.label}</p>
               </div>
             ))}
           </div>
         </article>
 
-        <article data-about-card className="rounded-3xl border border-white/10 bg-[#0f0f0f]/80 p-6 md:p-8">
-          <p className="text-sm uppercase tracking-[0.2em] text-white/55">About</p>
-          <h2 ref={headingRef} className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
+        <article data-about-card className="rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0f0f0f]/80 p-4 sm:p-6 md:p-8">
+          <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-white/55">About</p>
+          <h2 ref={headingRef} className="mt-2 sm:mt-3 text-2xl sm:text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
             Building with purpose
           </h2>
-          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base md:text-lg">
+          <p className="mt-4 sm:mt-6 max-w-2xl text-xs sm:text-sm leading-relaxed text-gray-300 sm:text-base md:text-lg">
             I am Muhammad Khizar Lodhi, a Flutter-focused Mobile and Web Developer building production-grade cross-platform applications with Dart, Riverpod, Provider, Firebase, Supabase, and REST APIs.
           </p>
 
-          <div className="mt-8 rounded-2xl border border-violet-500/20 bg-violet-500/5 p-4">
+          <div className="mt-6 sm:mt-8 rounded-lg sm:rounded-2xl border border-violet-500/20 bg-violet-500/5 p-3 sm:p-4">
             <p className="text-xs uppercase tracking-[0.2em] text-violet-300/80">Live Availability</p>
-            <div className="mt-4 font-mono text-xs text-[#444]" aria-live="polite">
+            <div className="mt-2 sm:mt-4 font-mono text-xs text-[#444]" aria-live="polite">
               PKT - {time}
             </div>
-            <div className="mt-2 text-xs text-[#555]">🌍 Islamabad, Pakistan — Willing to relocate</div>
+            <div className="mt-1.5 sm:mt-2 text-xs text-[#555]">🌍 Islamabad, Pakistan</div>
           </div>
         </article>
       </div>

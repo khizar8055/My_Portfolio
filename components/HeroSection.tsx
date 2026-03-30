@@ -600,7 +600,7 @@ export default function HeroSection() {
   }, [deviceMode, isMobile, mouseTracker, particleCount, updateRotation]);
 
   return (
-    <section id="hero" ref={sectionRef} className="hero-shell relative min-h-screen overflow-hidden px-6 pb-20 pt-24 md:px-10 md:pt-28">
+    <section id="hero" ref={sectionRef} className="hero-shell relative min-h-screen overflow-hidden px-4 sm:px-6 pb-16 sm:pb-20 pt-20 md:px-10 md:pt-28">
       <div className="hero-atmosphere pointer-events-none absolute inset-0 -z-10" />
 
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 md:grid-cols-[60%_40%] md:gap-10 lg:gap-12">

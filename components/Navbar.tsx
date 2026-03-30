@@ -78,7 +78,7 @@ export default function Navbar() {
       <nav className="mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between px-6 sm:px-8">
         <Link
           href="#"
-          className="group inline-flex select-none items-center gap-3 rounded-xl border border-cyan-300/20 bg-cyan-300/[0.04] px-3 py-2 text-sm font-extrabold tracking-[0.08em] text-white transition-all duration-300 hover:border-cyan-300/50 hover:bg-cyan-300/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/50"
+          className="group inline-flex select-none items-center gap-2 sm:gap-3 rounded-lg sm:rounded-xl border border-cyan-300/20 bg-cyan-300/[0.04] px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-extrabold tracking-[0.08em] text-white transition-all duration-300 hover:border-cyan-300/50 hover:bg-cyan-300/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/50"
           onClick={(event) => {
             event.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -86,10 +86,10 @@ export default function Navbar() {
           }}
           aria-label="Back to top"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-xs tracking-[0.14em] text-cyan-100 transition-colors duration-300 group-hover:text-white">
+          <span className="inline-flex h-6 sm:h-8 w-6 sm:w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-[10px] sm:text-xs tracking-[0.14em] text-cyan-100 transition-colors duration-300 group-hover:text-white">
             KL
           </span>
-          Muhammad Khizar Lodhi
+          <span className="hidden sm:inline">Muhammad Khizar Lodhi</span>
         </Link>
 
         <div className="hidden items-center gap-3 md:flex">

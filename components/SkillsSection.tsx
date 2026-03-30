@@ -90,9 +90,9 @@ type Certificate = {
 function SkillPill({ skill }: { skill: string }) {
   return (
     <span
-      className="marquee-pill inline-flex flex-shrink-0 items-center gap-2 
-      rounded-full border border-violet-500/20 bg-violet-500/5 px-4 py-2 
-      text-[13px] text-violet-200/80 font-medium transition-all 
+      className="marquee-pill inline-flex flex-shrink-0 items-center gap-1.5 sm:gap-2 
+      rounded-full border border-violet-500/20 bg-violet-500/5 px-2.5 sm:px-4 py-1.5 sm:py-2 
+      text-[11px] sm:text-[13px] text-violet-200/80 font-medium transition-all 
       duration-300 hover:border-violet-400 hover:bg-violet-500/15 
       hover:text-violet-100 hover:shadow-lg hover:shadow-violet-500/20"
     >
@@ -139,19 +139,19 @@ function SkillsCategory({
   }, []);
 
   return (
-    <div ref={containerRef} className="mb-8">
-      <div className="mb-4">
-        <h3 className="text-sm font-bold text-white">
+    <div ref={containerRef} className="mb-6 sm:mb-8">
+      <div className="mb-3 sm:mb-4">
+        <h3 className="text-xs sm:text-sm font-bold text-white uppercase tracking-wide">
           {title}
         </h3>
-        <p className="text-xs text-white/50">
+        <p className="text-xs text-white/50 mt-1">
           {subtitle}
         </p>
       </div>
 
-      <div className="marquee-row overflow-hidden rounded-xl 
+      <div className="marquee-row overflow-hidden rounded-lg sm:rounded-xl 
         border border-violet-500/10 bg-violet-500/[0.02] 
-        p-4 backdrop-blur-sm">
+        p-2 sm:p-4 backdrop-blur-sm">
         <div className={`marquee-track ${direction === "left" ? "marquee-left" : "marquee-right"}`}>
           {[...category.skills, ...category.skills].map((skill: string, index: number) => (
             <SkillPill key={`${skill}-${index}`} skill={skill} />
@@ -269,19 +269,19 @@ export default function SkillsSection() {
   }, []);
 
   return (
-    <section id="skills" ref={sectionRef} className="px-6 py-24 md:px-10 md:py-32">
+    <section id="skills" ref={sectionRef} className="px-4 sm:px-6 py-20 md:px-10 md:py-32">
       <div className="mx-auto max-w-7xl">
         
         {/* Header */}
-        <div ref={headingRef} className="mb-16">
+        <div ref={headingRef} className="mb-12 sm:mb-16">
           <p className="text-xs uppercase tracking-[0.2em] text-white/50 
             font-semibold">TECHNICAL FOUNDATION</p>
-          <h2 className="mt-4 text-5xl sm:text-6xl md:text-7xl 
+          <h2 className="mt-3 sm:mt-4 text-4xl sm:text-5xl md:text-6xl lg:text-7xl
             font-black text-white leading-tight" 
             style={{ fontFamily: "Syne, sans-serif" }}>
             The Stack
           </h2>
-          <p className="mt-3 text-sm text-white/60 max-w-2xl">
+          <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-white/60 max-w-2xl">
             Flutter-first development with strong fundamentals in software engineering,
             backend integration, and responsive UI implementation.
           </p>
