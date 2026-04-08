@@ -202,7 +202,7 @@ export default function Navbar() {
               className="flex h-16 w-full items-center justify-center rounded-2xl bg-white text-base font-black uppercase tracking-widest text-black shadow-[0_20px_40px_rgba(255,255,255,0.1)] active:scale-95 transition-transform"
               onClick={() => setMobileMenuOpen(false)}
             >
-              Let's Talk
+              Let&apos;s Talk
             </Link>
           </div>
         </div>
