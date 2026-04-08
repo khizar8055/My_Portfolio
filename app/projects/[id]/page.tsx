@@ -1156,7 +1156,14 @@ async function QRPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="text-2xl font-black text-white" style={{ fontFamily: "Syne, sans-serif" }}>Visual Gallery</h2>
+          <div className="flex items-center justify-between">
+            <h2 className="text-2xl font-black text-white" style={{ fontFamily: "Syne, sans-serif" }}>Visual Gallery</h2>
+            {adminFiles.length === 0 && mobileFiles.length === 0 && (
+              <span className="text-[10px] uppercase tracking-widest text-red-400 bg-red-400/10 px-2 py-1 rounded border border-red-400/20">
+                No local assets found
+              </span>
+            )}
+          </div>
           <QRLightboxGallery adminFiles={adminFiles} mobileFiles={mobileFiles} />
         </section>
       </div>

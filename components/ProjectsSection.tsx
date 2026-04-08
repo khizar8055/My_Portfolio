@@ -23,15 +23,6 @@ type Project = {
 
 const projects: Project[] = [
   {
-    id: "mealgo",
-    title: "MealGo",
-    description: "Full-stack delivery ecosystem unifying customer, shop owner, and rider workflows across mobile, desktop, and web.",
-    technologies: ["Flutter", "Supabase", "Riverpod", "PostgreSQL"],
-    category: "mobile-desktop",
-    year: 2025,
-    color: { accent: "#f97316", bgA: "hsl(28 76% 17%)", bgB: "hsl(19 76% 9%)" },
-  },
-  {
     id: "qr-toll",
     title: "QR Toll Plaza System",
     description: "Automated toll platform with QR scanning, ANPR support, GPS tracking, and E-Challan operations.",
@@ -39,6 +30,15 @@ const projects: Project[] = [
     category: "mobile-desktop",
     year: 2026,
     color: { accent: "#6366f1", bgA: "hsl(228 70% 18%)", bgB: "hsl(218 74% 10%)" },
+  },
+  {
+    id: "mealgo",
+    title: "MealGo",
+    description: "Full-stack delivery ecosystem unifying customer, shop owner, and rider workflows across mobile, desktop, and web.",
+    technologies: ["Flutter", "Supabase", "Riverpod", "PostgreSQL"],
+    category: "mobile-desktop",
+    year: 2025,
+    color: { accent: "#f97316", bgA: "hsl(28 76% 17%)", bgB: "hsl(19 76% 9%)" },
   },
   {
     id: "nexus-ai",
@@ -253,11 +253,14 @@ function MobileProjectCard({ project, index }: { project: Project; index: number
         <div className="pt-2">
           <Link
             href={`/projects/${project.id}`}
-            className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:brightness-110 active:scale-95"
+            className="group/btn relative z-10 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:brightness-110 active:scale-95 overflow-hidden"
             style={{ backgroundColor: project.color.accent }}
           >
-            View Project
-            <span aria-hidden="true">→</span>
+            <span className="relative z-10 flex items-center gap-2">
+              View Project
+              <span className="transition-transform duration-300 group-hover/btn:translate-x-1">→</span>
+            </span>
+            <div className="absolute inset-0 bg-white/10 opacity-0 transition-opacity duration-300 group-hover/btn:opacity-100" />
           </Link>
         </div>
       </div>
