@@ -642,42 +642,42 @@ export default function HeroSection() {
             Flutter and full-stack developer building performant cross-platform products for mobile, desktop, and web with a strong focus on quality shipping.
           </motion.p>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+          <div className="mt-8 sm:mt-10 grid grid-cols-3 gap-3 sm:gap-6">
             {stats.map((stat, index) => (
               <motion.div
                 key={stat.label}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.8 + index * 0.08, duration: 0.6 }}
-                className="rounded-xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-sm"
+                className="rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:p-4 backdrop-blur-sm"
               >
-                <p className="text-4xl font-black text-white sm:text-5xl" style={{ fontFamily: "Syne, sans-serif" }}>
+                <p className="text-xl font-black text-white sm:text-4xl md:text-5xl" style={{ fontFamily: "Syne, sans-serif" }}>
                   {stat.value}
                 </p>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-slate-200">{stat.label}</p>
-                <p className="mt-2 text-xs text-slate-400">{stat.subtext}</p>
+                <p className="mt-1 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-slate-200">{stat.label}</p>
+                <p className="mt-1 sm:mt-2 text-[10px] sm:text-xs text-slate-400">{stat.subtext}</p>
               </motion.div>
             ))}
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
             <MagneticButton
               href="#work"
-              className="hero-btn-primary inline-flex items-center rounded-lg px-7 py-3 text-sm font-semibold text-white"
+              className="hero-btn-primary inline-flex items-center justify-center rounded-lg px-7 py-3 text-sm font-semibold text-white"
             >
               <span data-hero-cta>View My Projects</span>
             </MagneticButton>
 
             <MagneticButton
               href="/CV.pdf"
-              className="inline-flex items-center rounded-lg border border-white/20 bg-white/5 px-7 py-3 text-sm font-semibold text-white/90"
+              className="inline-flex items-center justify-center rounded-lg border border-white/20 bg-white/5 px-7 py-3 text-sm font-semibold text-white/90"
             >
               <span data-hero-cta>Download CV</span>
             </MagneticButton>
 
             <MagneticButton
               href="mailto:khizarlodhi04@gmail.com"
-              className="inline-flex items-center rounded-lg border border-cyan-300/30 bg-cyan-300/10 px-7 py-3 text-sm font-semibold text-cyan-100"
+              className="inline-flex items-center justify-center rounded-lg border border-cyan-300/30 bg-cyan-300/10 px-7 py-3 text-sm font-semibold text-cyan-100"
             >
               <span data-hero-cta>Get In Touch</span>
             </MagneticButton>
@@ -688,17 +688,6 @@ export default function HeroSection() {
           {!isMobile ? <div ref={canvasWrapRef} className="h-full w-full" /> : null}
         </div>
       </div>
-
-      {isMobile ? (
-        <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm md:hidden">
-          <h2 className="text-xl font-black text-white" style={{ fontFamily: "Syne, sans-serif" }}>
-            Mobile-Optimized Mode
-          </h2>
-          <p className="mt-2 text-sm text-slate-300">
-            3D rendering is disabled on small devices for battery and frame-rate stability while preserving the visual style.
-          </p>
-        </div>
-      ) : null}
 
       <style jsx>{`
         .hero-shell {

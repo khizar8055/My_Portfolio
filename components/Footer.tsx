@@ -2,66 +2,96 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 mt-12 px-6 pb-8 md:px-10">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 bg-[radial-gradient(70%_120px_at_50%_100%,rgba(34,211,238,0.08),transparent)]" />
+    <footer className="relative z-10 mt-20 border-t border-white/5 bg-black px-6 pb-12 pt-16 md:px-10">
+      <div className="absolute inset-x-0 top-0 -z-10 h-[400px] bg-[radial-gradient(circle_at_50%_0%,rgba(34,211,238,0.05),transparent_70%)]" />
 
-      <div className="mx-auto max-w-7xl rounded-3xl border border-white/12 bg-[linear-gradient(145deg,rgba(11,20,30,0.72),rgba(7,13,20,0.8))] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.4)] backdrop-blur-xl md:p-8">
-        <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-3">
-          <div>
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-300/30 bg-cyan-300/10">
-              <p className="text-lg font-black tracking-[0.08em] text-cyan-100" style={{ fontFamily: "Syne, sans-serif" }}>
-                KL
-              </p>
+      <div className="mx-auto max-w-7xl">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-4">
+          <div className="lg:col-span-2">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 p-[1px]">
+                <div className="flex h-full w-full items-center justify-center rounded-[10px] bg-black text-[10px] font-black tracking-widest text-white">
+                  KL
+                </div>
+              </div>
+              <span className="text-xl font-black tracking-tight text-white" style={{ fontFamily: "Syne, sans-serif" }}>
+                KHIZAR LODHI
+              </span>
             </div>
-            <p className="mt-3 text-sm font-semibold text-slate-100">Muhammad Khizar Lodhi</p>
-            <p className="text-xs text-slate-300/80">Flutter & Full-Stack Developer</p>
-          </div>
-
-          <nav className="flex flex-wrap items-center justify-start gap-x-5 gap-y-3 text-sm text-slate-300/75 md:justify-center">
-            <a href="#work" className="transition-colors duration-200 hover:text-white">
-              Work
-            </a>
-            <a href="#skills" className="transition-colors duration-200 hover:text-white">
-              Skills
-            </a>
-            <a href="#experience" className="transition-colors duration-200 hover:text-white">
-              Experience
-            </a>
-            <a href="#about" className="transition-colors duration-200 hover:text-white">
-              About
-            </a>
-            <a href="#contact" className="transition-colors duration-200 hover:text-white">
-              Contact
-            </a>
-          </nav>
-
-          <div className="md:text-right">
-            <p className="text-sm font-medium text-emerald-300">Available for opportunities</p>
-            <div className="mt-3 flex items-center justify-start gap-2 md:justify-end">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+              Flutter and full-stack developer building performant cross-platform products for mobile, desktop, and web with a strong focus on quality shipping.
+            </p>
+            <div className="mt-6 flex items-center gap-4">
               <a
                 href="https://linkedin.com/in/khizar-lodhi"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="LinkedIn"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-400/35 bg-white/[0.02] text-[12px] text-slate-200/90 transition-colors duration-200 hover:border-cyan-300/70 hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-all hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-white"
               >
-                in
+                <span className="text-xs font-bold">in</span>
+              </a>
+              <a
+                href="https://github.com/khizar8055"
+                target="_blank"
+                rel="noreferrer"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-all hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-white"
+              >
+                <span className="text-xs font-bold">gh</span>
               </a>
               <a
                 href="mailto:khizarlodhi04@gmail.com"
-                aria-label="Email"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-400/35 bg-white/[0.02] text-[12px] text-slate-200/90 transition-colors duration-200 hover:border-cyan-300/70 hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-all hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-white"
               >
-                @
+                <span className="text-xs font-bold">@</span>
               </a>
             </div>
           </div>
+
+          <div>
+            <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-white">Navigation</h3>
+            <ul className="mt-6 space-y-4">
+              {[
+                { label: "Selected Work", href: "#work" },
+                { label: "Technical Stack", href: "#skills" },
+                { label: "Experience", href: "#experience" },
+                { label: "About Me", href: "#about" },
+              ].map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} className="text-sm text-slate-400 transition-colors hover:text-cyan-400">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-white">Contact</h3>
+            <ul className="mt-6 space-y-4">
+              <li>
+                <a href="mailto:khizarlodhi04@gmail.com" className="text-sm text-slate-400 transition-colors hover:text-cyan-400">
+                  khizarlodhi04@gmail.com
+                </a>
+              </li>
+              <li className="text-sm text-slate-400">
+                Abbottabad, KPK, Pakistan
+              </li>
+              <li className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                <span className="h-1 w-1 animate-pulse rounded-full bg-emerald-400" />
+                Available for projects
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div className="mt-7 border-t border-white/10 pt-5">
-          <div className="flex flex-col justify-between gap-2 text-[11px] tracking-wide text-slate-300/70 md:flex-row">
-            <p>© {year} Muhammad Khizar Lodhi. All rights reserved.</p>
-            <p>Built with Next.js · Tailwind · Three.js · GSAP</p>
+        <div className="mt-16 border-t border-white/5 pt-8">
+          <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+            <p className="text-[11px] font-medium tracking-wider text-slate-500 uppercase">
+              © {year} Muhammad Khizar Lodhi. All rights reserved.
+            </p>
+            <p className="text-[11px] font-medium tracking-wider text-slate-500 uppercase">
+              Designed & Built with <span className="text-white">Next.js + GSAP</span>
+            </p>
           </div>
         </div>
       </div>

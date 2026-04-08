@@ -87,6 +87,7 @@ export default function ScrollProgress() {
 
   return (
     <>
+      {/* Top progress bar - visible on all devices */}
       <div className="pointer-events-none fixed left-0 top-0 z-50 h-[2px] w-full bg-white/10">
         <div
           ref={barRef}
@@ -94,7 +95,8 @@ export default function ScrollProgress() {
         />
       </div>
 
-      <div className="pointer-events-none fixed bottom-8 right-8 z-[45] flex h-12 w-12 items-center justify-center">
+      {/* Circular indicator - hidden on mobile to prevent overlap */}
+      <div className="pointer-events-none fixed bottom-8 right-8 z-[45] hidden md:flex h-12 w-12 items-center justify-center">
         <svg className="h-full w-full -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
           <circle cx="24" cy="24" r={radius} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="2" />
           <circle

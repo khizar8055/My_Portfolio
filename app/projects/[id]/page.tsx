@@ -4,11 +4,13 @@ import Link from "next/link";
 import { marked } from "marked";
 import NexusLightboxGallery from "@/components/NexusLightboxGallery";
 import AuraLightboxGallery from "@/components/AuraLightboxGallery";
+import QRLightboxGallery from "@/components/QRLightboxGallery";
 
 const projectFileById: Record<string, string> = {
   "mealgo": "MealGo.md",
   "nexus-ai": "Nexus.md",
   "aura-health": "Aurahealth.md",
+  "qr-toll": "QR.md",
 };
 
 const imageFolders = {
@@ -1049,6 +1051,119 @@ async function AuraHealthPage() {
   );
 }
 
+async function QRPage() {
+  const [adminFiles, mobileFiles] = await Promise.all([
+    getProjectImageList("QR/Admin_images"),
+    getProjectImageList("QR/mobile_images"),
+  ]);
+
+  return (
+    <main className="relative z-[1] min-h-screen overflow-hidden bg-[#030712]">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute left-[10%] top-[5%] h-[400px] w-[400px] rounded-full bg-indigo-500/10 blur-[120px]" />
+        <div className="absolute right-[10%] bottom-[5%] h-[400px] w-[400px] rounded-full bg-blue-500/10 blur-[120px]" />
+      </div>
+
+      <div className="relative mx-auto w-full max-w-7xl px-5 pb-20 pt-24 md:px-8">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <Link
+            href="/#work"
+            className="inline-flex items-center gap-2 rounded-lg border border-indigo-200/30 bg-indigo-50/10 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#d9e4ff] transition-colors hover:bg-indigo-50/20"
+          >
+            <span>←</span> Back to Projects
+          </Link>
+          <div className="rounded-full border border-indigo-300/25 bg-black/25 px-3 py-1 text-xs text-[#bdccf2]/90">
+            /projects/qr-toll
+          </div>
+        </div>
+
+        <section className="mb-8 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md md:p-10">
+          <div className="max-w-4xl">
+            <span className="inline-flex rounded-full border border-indigo-300/35 bg-indigo-400/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9db7f4]">
+              QR Toll Plaza System
+            </span>
+            <h1 className="mt-5 text-4xl font-black tracking-tight text-white md:text-6xl" style={{ fontFamily: "Syne, sans-serif" }}>
+              Smart Monitoring & Tracking System
+            </h1>
+            <p className="mt-5 max-w-3xl text-sm leading-relaxed text-[#d2dcf9]/85 md:text-base">
+              A comprehensive smart toll management system designed to automate toll collection, monitor vehicle movement, and enhance security using QR codes, AI cameras, and real-time tracking. This project integrates ANPR, GPS tracking, and intelligent alert mechanisms.
+            </p>
+          </div>
+        </section>
+
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-8">
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm">
+            <h3 className="text-lg font-black text-indigo-200">Core Features</h3>
+            <ul className="mt-4 space-y-2 text-sm text-slate-300">
+              <li className="flex gap-2"><span className="text-indigo-400">●</span> Unique QR assigned to each vehicle</li>
+              <li className="flex gap-2"><span className="text-indigo-400">●</span> AI Number Plate Recognition (ANPR)</li>
+              <li className="flex gap-2"><span className="text-indigo-400">●</span> Automated Toll Payment deductions</li>
+              <li className="flex gap-2"><span className="text-indigo-400">●</span> Real-time GPS-based Live Tracking</li>
+              <li className="flex gap-2"><span className="text-indigo-400">●</span> Admin Dashboard for monitoring</li>
+            </ul>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm">
+            <h3 className="text-lg font-black text-blue-200">Advanced Features</h3>
+            <ul className="mt-4 space-y-2 text-sm text-slate-300">
+              <li className="flex gap-2"><span className="text-blue-400">●</span> Live Speed Detection & Monitoring</li>
+              <li className="flex gap-2"><span className="text-blue-400">●</span> Auto Challan & Status Tracking</li>
+              <li className="flex gap-2"><span className="text-blue-400">●</span> Simulated Auto FIR for violations</li>
+              <li className="flex gap-2"><span className="text-blue-400">●</span> AI Activity & Suspicious Detection</li>
+              <li className="flex gap-2"><span className="text-blue-400">●</span> Rest Area Smart Tracking</li>
+            </ul>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm md:col-span-2 lg:col-span-1">
+            <h3 className="text-lg font-black text-cyan-200">Mobile Capabilities</h3>
+            <ul className="mt-4 space-y-2 text-sm text-slate-300">
+              <li className="flex gap-2"><span className="text-cyan-400">●</span> Vehicle Registration (QR linked)</li>
+              <li className="flex gap-2"><span className="text-cyan-400">●</span> Live Speed Check & Travel History</li>
+              <li className="flex gap-2"><span className="text-cyan-400">●</span> Toll & Challan Payment History</li>
+              <li className="flex gap-2"><span className="text-cyan-400">●</span> Car Ownership Transfer System</li>
+            </ul>
+          </div>
+        </div>
+
+        <section className="mb-8 rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm md:p-8">
+          <h2 className="text-2xl font-black text-white" style={{ fontFamily: "Syne, sans-serif" }}>System Workflow</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              "QR Scanning & ANPR Detection",
+              "Data Verification & Auto Toll Deduction",
+              "GPS Tracking & Speed Monitoring",
+              "Rest Area Entry (Tracking OFF)",
+              "Rest Area Exit (Tracking ON)",
+              "Violation -> Auto Challan Generation",
+              "Next Toll Revalidation",
+              "Secure Data Storage & Logging"
+            ].map((step, i) => (
+              <div key={i} className="rounded-xl border border-indigo-400/20 bg-indigo-400/5 p-4 transition-colors hover:bg-indigo-400/10">
+                <span className="text-xs font-bold text-indigo-400 uppercase">Step {i + 1}</span>
+                <p className="mt-1 text-sm text-slate-200">{step}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mb-8 rounded-3xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm md:p-8">
+          <h2 className="text-2xl font-black text-white mb-4" style={{ fontFamily: "Syne, sans-serif" }}>Technologies Used</h2>
+          <div className="flex flex-wrap gap-3">
+            {["React/Flutter", "Node.js/Django", "Firebase/MySQL", "OpenCV", "TensorFlow", "Google Maps API"].map(tech => (
+              <span key={tech} className="rounded-lg border border-white/10 bg-white/10 px-4 py-2 text-sm font-semibold text-white">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-6">
+          <h2 className="text-2xl font-black text-white" style={{ fontFamily: "Syne, sans-serif" }}>Visual Gallery</h2>
+          <QRLightboxGallery adminFiles={adminFiles} mobileFiles={mobileFiles} />
+        </section>
+      </div>
+    </main>
+  );
+}
+
 export default async function ProjectPage({
   params,
 }: {
@@ -1066,6 +1181,10 @@ export default async function ProjectPage({
 
   if (id === "aura-health") {
     return <AuraHealthPage />;
+  }
+
+  if (id === "qr-toll") {
+    return <QRPage />;
   }
 
   const fileName = projectFileById[id];

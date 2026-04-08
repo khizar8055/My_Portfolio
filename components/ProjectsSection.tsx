@@ -35,7 +35,7 @@ const projects: Project[] = [
     id: "qr-toll",
     title: "QR Toll Plaza System",
     description: "Automated toll platform with QR scanning, ANPR support, GPS tracking, and E-Challan operations.",
-    technologies: ["Flutter", "C#", "Firebase", "Python"],
+    technologies: ["Flutter", "OpenCV", "TensorFlow", "Node.js", "Firebase", "Google Maps"],
     category: "mobile-desktop",
     year: 2026,
     color: { accent: "#6366f1", bgA: "hsl(228 70% 18%)", bgB: "hsl(218 74% 10%)" },
@@ -163,6 +163,109 @@ function DeviceMockup({ project }: { project: Project }) {
   );
 }
 
+/* ─── Mobile Project Card ─── */
+function MobileProjectCard({ project, index }: { project: Project; index: number }) {
+  const cardRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!cardRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        cardRef.current,
+        { opacity: 0, y: 40, scale: 0.97 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.7,
+          delay: index * 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: cardRef.current,
+            start: "top 88%",
+            once: true,
+          },
+        },
+      );
+    }, cardRef);
+    return () => ctx.revert();
+  }, [index]);
+
+  return (
+    <article
+      ref={cardRef}
+      className="mobile-project-card relative overflow-hidden rounded-2xl border border-white/12"
+      style={{
+        background: `linear-gradient(150deg, ${project.color.bgA} 0%, ${project.color.bgB} 100%)`,
+        boxShadow: `0 16px 48px rgba(0,0,0,0.45), 0 0 32px ${project.color.accent}12`,
+      }}
+    >
+      {/* Gradient overlay */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: `linear-gradient(120deg, rgba(255,255,255,0.06), transparent 35%, ${project.color.accent}10 52%, transparent 72%)`,
+          mixBlendMode: "screen",
+        }}
+      />
+
+      {/* Mini device mockup for mobile */}
+      <div className="relative flex items-center justify-center pt-6 pb-2 px-4">
+        <div className="relative flex items-center gap-3">
+          {/* Phone mockup */}
+          <div className="h-[100px] w-[52px] rounded-xl border border-white/15 bg-black/50 p-1 shadow-lg">
+            <div className="h-full w-full rounded-lg" style={{ background: `linear-gradient(180deg, ${project.color.accent}55, rgba(0,0,0,0.85))` }} />
+          </div>
+          {/* Desktop mockup */}
+          {(project.category === "mobile-desktop" || project.category === "web" || project.category === "desktop") && (
+            <div className="h-[78px] w-[110px] rounded-lg border border-white/15 bg-black/50 p-1 shadow-lg">
+              <div className="h-full w-full rounded-md" style={{ background: `linear-gradient(135deg, ${project.color.accent}40, rgba(0,0,0,0.9))` }} />
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 px-5 pb-5 pt-3 space-y-3">
+        <p
+          className="inline-flex rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.15em]"
+          style={{
+            color: project.color.accent,
+            borderColor: `${project.color.accent}55`,
+            backgroundColor: `${project.color.accent}14`,
+          }}
+        >
+          {categoryLabel[project.category]} • {project.year}
+        </p>
+
+        <h3 className="text-xl font-black text-white" style={{ fontFamily: "Syne, sans-serif" }}>
+          {project.title}
+        </h3>
+
+        <p className="text-sm leading-relaxed text-slate-200/80">{project.description}</p>
+
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {project.technologies.map((tech) => (
+            <RippleTag key={tech} label={tech} color={project.color.accent} />
+          ))}
+        </div>
+
+        <div className="pt-2">
+          <Link
+            href={`/projects/${project.id}`}
+            className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:brightness-110 active:scale-95"
+            style={{ backgroundColor: project.color.accent }}
+          >
+            View Project
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/* ─── Desktop Deck Card ─── */
 function DeckCard({
   project,
   index,
@@ -299,15 +402,23 @@ export default function ProjectsSection() {
   const allProjectsRef = useRef<HTMLDivElement | null>(null);
   const cardElsRef = useRef<Array<HTMLDivElement | null>>([]);
   const [showAllProjects, setShowAllProjects] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   const allProjects = useMemo(() => [...projects, ...extraProjects], []);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile, { passive: true });
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   const registerCard = (el: HTMLDivElement | null, index: number) => {
     cardElsRef.current[index] = el;
   };
 
   useEffect(() => {
-    if (!containerRef.current) {
+    if (!containerRef.current || isMobile) {
       return;
     }
 
@@ -459,7 +570,7 @@ export default function ProjectsSection() {
     return () => {
       ctx.revert();
     };
-  }, []);
+  }, [isMobile]);
 
   useEffect(() => {
     if (!showAllProjects || !allProjectsRef.current) {
@@ -509,7 +620,7 @@ export default function ProjectsSection() {
         }}
       />
 
-      <div ref={headingRef} className="sticky top-0 z-40 px-3 sm:px-4 py-4 sm:py-6 backdrop-blur-sm md:px-6 md:py-8">
+      <div ref={headingRef} className={`${isMobile ? 'relative' : 'sticky top-0 z-40'} px-4 sm:px-4 py-5 sm:py-6 backdrop-blur-sm md:px-6 md:py-8`}>
         <div className="mx-auto max-w-6xl">
           <p data-heading-animate className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300/85">
             Portfolio
@@ -519,23 +630,37 @@ export default function ProjectsSection() {
             className="mt-2 text-2xl sm:text-3xl font-black leading-tight text-white md:text-5xl"
             style={{ fontFamily: "Syne, sans-serif" }}
           >
-            Featured Projects Deck
+            Featured Projects{isMobile ? "" : " Deck"}
           </h2>
           <p data-heading-animate className="mt-2 max-w-2xl text-xs sm:text-sm text-slate-300/85">
-            Scroll through a stacked project presentation with interactive glass cards and depth-driven motion.
+            {isMobile
+              ? "Swipe through my featured projects — each built with care and shipped to production."
+              : "Scroll through a stacked project presentation with interactive glass cards and depth-driven motion."}
           </p>
         </div>
       </div>
 
-      <div ref={deckRef} className="relative">
-        <div ref={stageRef} className="relative h-[calc(100vh-96px)] overflow-hidden bg-[#03080d] md:h-[calc(100vh-112px)]">
-          <div className="absolute inset-0">
-            {projects.map((project, index) => (
-              <DeckCard key={project.id} project={project} index={index} register={registerCard} />
-            ))}
+      {/* ─── Mobile: Vertical scrollable cards ─── */}
+      {isMobile && (
+        <div className="px-4 pb-4 space-y-5">
+          {projects.map((project, index) => (
+            <MobileProjectCard key={project.id} project={project} index={index} />
+          ))}
+        </div>
+      )}
+
+      {/* ─── Desktop: Stacked deck animation ─── */}
+      {!isMobile && (
+        <div ref={deckRef} className="relative">
+          <div ref={stageRef} className="relative h-[calc(100vh-96px)] overflow-hidden bg-[#03080d] md:h-[calc(100vh-112px)]">
+            <div className="absolute inset-0">
+              {projects.map((project, index) => (
+                <DeckCard key={project.id} project={project} index={index} register={registerCard} />
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       <div className="relative px-4 pt-8 md:px-6">
         <div className="mx-auto flex max-w-6xl justify-center">
@@ -552,7 +677,7 @@ export default function ProjectsSection() {
                 return next;
               });
             }}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/[0.1]"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/[0.1] active:scale-95"
             aria-expanded={showAllProjects}
             aria-controls="all-projects-grid"
           >
@@ -614,7 +739,7 @@ export default function ProjectsSection() {
             href="https://github.com/khizar8055"
             target="_blank"
             rel="noreferrer"
-            className="mt-5 inline-flex items-center gap-2 rounded-xl border border-cyan-300/45 bg-cyan-300/10 px-6 py-3 text-sm font-semibold text-cyan-100 transition-all hover:bg-cyan-300/20"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl border border-cyan-300/45 bg-cyan-300/10 px-6 py-3 text-sm font-semibold text-cyan-100 transition-all hover:bg-cyan-300/20 active:scale-95"
           >
             Visit GitHub
             <span aria-hidden="true">↗</span>
@@ -657,6 +782,15 @@ export default function ProjectsSection() {
 
         .magnetic-btn:hover {
           box-shadow: 0 20px 38px rgba(0, 0, 0, 0.42);
+        }
+
+        .mobile-project-card {
+          transform: translate3d(0, 0, 0);
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .mobile-project-card:active {
+          transform: translate3d(0, -2px, 0) scale(0.99);
         }
 
         @keyframes rotateBorder {

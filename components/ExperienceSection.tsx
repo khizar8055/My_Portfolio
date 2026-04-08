@@ -20,30 +20,26 @@ type TimelineCardData = {
   skills: string[];
   links?: { label: string; url: string }[];
   icon: string;
+  color: string;
 };
 
-// Type configuration
-const typeConfig: Record<ExperienceType, { 
-  color: string; 
-  icon: string; 
-  label: string;
-  borderStyle: string;
-}> = {
-  job: {
-    color: "violet",
-    icon: "💼",
-    label: "Employment",
-    borderStyle: "solid"
+const colorMap: Record<string, { border: string; bg: string; text: string; dot: string; shadow: string }> = {
+  violet: {
+    border: "rgba(124,58,237,0.35)",
+    bg: "rgba(124,58,237,0.06)",
+    text: "#a78bfa",
+    dot: "#7c3aed",
+    shadow: "rgba(124,58,237,0.15)",
   },
-  education: {
-    color: "blue",
-    icon: "🎓",
-    label: "Education",
-    borderStyle: "solid"
-  }
+  blue: {
+    border: "rgba(59,130,246,0.35)",
+    bg: "rgba(59,130,246,0.06)",
+    text: "#93c5fd",
+    dot: "#3b82f6",
+    shadow: "rgba(59,130,246,0.15)",
+  },
 };
 
-// Timeline data aligned to CV
 const timeline: TimelineCardData[] = [
   {
     id: "codionyx",
@@ -64,7 +60,8 @@ const timeline: TimelineCardData[] = [
     links: [
       { label: "View Projects", url: "#work" }
     ],
-    icon: "💼"
+    icon: "💼",
+    color: "violet",
   },
   {
     id: "education-comsats",
@@ -82,7 +79,8 @@ const timeline: TimelineCardData[] = [
     links: [
       { label: "University", url: "https://www.comsats.edu.pk/" }
     ],
-    icon: "🎓"
+    icon: "🎓",
+    color: "blue",
   },
   {
     id: "education-fsc",
@@ -96,7 +94,8 @@ const timeline: TimelineCardData[] = [
       "Studied mathematics, physics, and chemistry"
     ],
     skills: ["Mathematics", "Physics", "Chemistry"],
-    icon: "🎓"
+    icon: "🎓",
+    color: "blue",
   },
   {
     id: "education-matric",
@@ -110,23 +109,25 @@ const timeline: TimelineCardData[] = [
       "Focused on chemistry, physics, and biology"
     ],
     skills: ["Chemistry", "Physics", "Biology"],
-    icon: "🎓"
+    icon: "🎓",
+    color: "blue",
   }
 ];
 
 function TimelineCard({ item }: { item: TimelineCardData }) {
-  const cardRef = useRef(null);
-  const dotRef = useRef(null);
-  const config = typeConfig[item.type];
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const dotRef = useRef<HTMLDivElement | null>(null);
+  const colors = colorMap[item.color] || colorMap.violet;
+  const typeLabel = item.type === "job" ? "Employment" : "Education";
+  const typeIcon = item.type === "job" ? "💼" : "🎓";
 
   useEffect(() => {
     if (!cardRef.current || !dotRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Card fade in + slide
       gsap.fromTo(
         cardRef.current,
-        { opacity: 0, x: 60 },
+        { opacity: 0, x: 40 },
         {
           opacity: 1,
           x: 0,
@@ -134,12 +135,11 @@ function TimelineCard({ item }: { item: TimelineCardData }) {
           ease: "power3.out",
           scrollTrigger: {
             trigger: cardRef.current,
-            start: "top 70%"
+            start: "top 78%",
           }
         }
       );
 
-      // Dot pop animation
       gsap.fromTo(
         dotRef.current,
         { scale: 0 },
@@ -149,7 +149,7 @@ function TimelineCard({ item }: { item: TimelineCardData }) {
           ease: "back.out(2)",
           scrollTrigger: {
             trigger: cardRef.current,
-            start: "top 70%"
+            start: "top 78%",
           }
         }
       );
@@ -158,96 +158,76 @@ function TimelineCard({ item }: { item: TimelineCardData }) {
     return () => ctx.revert();
   }, []);
 
-  // Color mapping
-  const colorMap: { [key: string]: string } = {
-    violet: "violet-500",
-    blue: "blue-500",
-    cyan: "cyan-500",
-    amber: "amber-500",
-    green: "green-500"
-  };
-
-  const colorClass = colorMap[config.color] || "violet-500";
-
   return (
-    <div className="relative pl-6 mb-8 sm:pl-20 sm:mb-12">
+    <div className="relative pl-8 sm:pl-20 mb-6 sm:mb-10">
       {/* Animated dot */}
       <div
         ref={dotRef}
-        className={`absolute -left-4 top-2 w-8 h-8 rounded-full 
-        border-2 border-${colorClass} bg-black flex items-center 
-        justify-center text-lg pulse-ring`}
+        className="absolute -left-3 sm:-left-4 top-2 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs pulse-ring"
         style={{
-          // @ts-expect-error - CSS custom properties
-          "--color-violet": "#7c3aed",
-          "--color-blue": "#3b82f6",
-          "--color-cyan": "#06b6d4",
-          "--color-amber": "#f59e0b",
-          "--color-green": "#10b981",
-          borderColor: `var(--color-${config.color})`,
-          backgroundColor: `var(--color-${config.color}, black)`,
-          opacity: 0.9
+          borderWidth: 2,
+          borderStyle: "solid",
+          borderColor: colors.dot,
+          backgroundColor: colors.dot,
+          opacity: 0.9,
         }}
       >
-        <span className="text-xs">●</span>
+        <span className="text-[10px]">●</span>
       </div>
 
       {/* Card */}
       <div
         ref={cardRef}
-        className={`group relative rounded-xl border-2 backdrop-blur-sm 
-        transition-all duration-300 p-6 md:p-8 
-        hover:shadow-lg hover:shadow-${colorClass}/20`}
+        className="group relative rounded-xl border-2 backdrop-blur-sm transition-all duration-300 p-4 sm:p-6 md:p-8"
         style={{
-          // @ts-expect-error - CSS custom properties
-          "--color-violet": "#7c3aed",
-          "--color-blue": "#3b82f6",
-          "--color-cyan": "#06b6d4",
-          "--color-amber": "#f59e0b",
-          "--color-green": "#10b981",
-          borderColor: `rgba(var(--color-${config.color}), 0.4)`,
-          backgroundColor: `rgba(var(--color-${config.color}), 0.05)`
+          borderColor: colors.border,
+          backgroundColor: colors.bg,
         }}
       >
         {/* Type badge */}
-        <div className="inline-flex items-center gap-2 mb-4">
-          <span className="text-lg">{config.icon}</span>
-          <span className={`text-xs font-bold uppercase tracking-wide 
-            text-${colorClass}`}>
-            {config.label}
+        <div className="inline-flex items-center gap-2 mb-3 sm:mb-4 flex-wrap">
+          <span className="text-sm sm:text-lg">{typeIcon}</span>
+          <span
+            className="text-[10px] sm:text-xs font-bold uppercase tracking-wide"
+            style={{ color: colors.text }}
+          >
+            {typeLabel}
           </span>
-          <span className={`text-xs font-medium text-${colorClass}`}>
+          <span
+            className="text-[10px] sm:text-xs font-medium"
+            style={{ color: colors.text }}
+          >
             {item.period}
           </span>
         </div>
 
         {/* Title & subtitle */}
-        <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white">
+        <h3 className="text-base sm:text-lg md:text-2xl font-bold text-white">
           {item.title}
         </h3>
         {item.subtitle && (
-          <p className="text-sm text-white/60 mt-1">{item.subtitle}</p>
+          <p className="text-xs sm:text-sm text-white/60 mt-1">{item.subtitle}</p>
         )}
 
-        {/* Role if exists */}
+        {/* Role */}
         {item.role && (
-          <p className="mt-2 text-base font-semibold text-white/80">
+          <p className="mt-2 text-sm sm:text-base font-semibold text-white/80">
             {item.role}
           </p>
         )}
 
         {/* Description */}
-        <p className="mt-3 text-sm text-white/70 leading-relaxed">
+        <p className="mt-3 text-xs sm:text-sm text-white/70 leading-relaxed">
           {item.description}
         </p>
 
-        {/* Achievements/Points */}
-        <ul className="mt-4 space-y-2">
+        {/* Points */}
+        <ul className="mt-3 sm:mt-4 space-y-1.5 sm:space-y-2">
           {item.points.map((point, idx) => (
-            <li key={idx} className="flex gap-3 text-sm text-white/70">
-              <span className={`mt-1 h-1.5 w-1.5 rounded-full flex-shrink-0 
-                bg-${colorClass}`} 
-                style={{ backgroundColor: `var(--color-${config.color})` }}
+            <li key={idx} className="flex gap-2 sm:gap-3 text-xs sm:text-sm text-white/70">
+              <span
+                className="mt-1.5 h-1.5 w-1.5 rounded-full flex-shrink-0"
+                style={{ backgroundColor: colors.dot }}
               />
               <span>{point}</span>
             </li>
@@ -256,16 +236,14 @@ function TimelineCard({ item }: { item: TimelineCardData }) {
 
         {/* Skills tags */}
         {item.skills.length > 0 && (
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className="mt-4 sm:mt-5 flex flex-wrap gap-1.5 sm:gap-2">
             {item.skills.map(skill => (
               <span
                 key={skill}
-                className={`rounded-full px-3 py-1 text-xs font-medium 
-                bg-${colorClass}/20 text-${colorClass} 
-                group-hover:bg-${colorClass}/30 transition-colors`}
+                className="rounded-full px-2.5 py-1 text-[10px] sm:text-xs font-medium transition-colors"
                 style={{
-                  backgroundColor: `rgba(var(--color-${config.color}), 0.2)`,
-                  color: `var(--color-${config.color})`
+                  backgroundColor: `${colors.dot}33`,
+                  color: colors.text,
                 }}
               >
                 {skill}
@@ -274,33 +252,27 @@ function TimelineCard({ item }: { item: TimelineCardData }) {
           </div>
         )}
 
-        {/* CTA Links */}
+        {/* Links */}
         {item.links && item.links.length > 0 && (
-          <div className="mt-5 flex gap-3">
+          <div className="mt-4 sm:mt-5 flex gap-3">
             {item.links.map(link => (
-              
-                <a key={link.label}
+              <a
+                key={link.label}
                 href={link.url}
                 target={link.url.startsWith("http") ? "_blank" : undefined}
                 rel={link.url.startsWith("http") ? "noreferrer" : undefined}
-                className={`text-xs font-semibold text-${colorClass} 
-                hover:text-${colorClass} transition-colors 
-                inline-flex items-center gap-1`}
-                style={{ color: `var(--color-${config.color})` }}
+                className="text-xs font-semibold inline-flex items-center gap-1 transition-colors hover:brightness-125"
+                style={{ color: colors.text }}
               >
                 {link.label}
-                <span className="transition-transform group-hover:translate-x-0.5">
-                  →
-                </span>
+                <span className="transition-transform group-hover:translate-x-0.5">→</span>
               </a>
             ))}
           </div>
         )}
 
-        {/* Code snippet (contextual) */}
-        <pre className="mt-5 p-3 rounded-lg bg-black/40 border 
-          border-white/10 text-[11px] leading-4 text-white/40 
-          overflow-x-auto hidden sm:block">
+        {/* Code snippet */}
+        <pre className="mt-4 sm:mt-5 p-3 rounded-lg bg-black/40 border border-white/10 text-[10px] sm:text-[11px] leading-4 text-white/40 overflow-x-auto hidden sm:block">
           {item.type === "job" && `// Tech stack used
 const stack = {
   frontend: "Flutter/Dart",
@@ -322,15 +294,14 @@ const curriculum = [
 }
 
 export default function ExperienceSection() {
-  const sectionRef = useRef(null);
-  const timelineLineRef = useRef(null);
-  const headingRef = useRef(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const timelineLineRef = useRef<HTMLDivElement | null>(null);
+  const headingRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!sectionRef.current || !timelineLineRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Heading animation
       gsap.fromTo(
         headingRef.current,
         { opacity: 0, y: -30 },
@@ -346,7 +317,6 @@ export default function ExperienceSection() {
         }
       );
 
-      // Timeline line grows with scroll
       gsap.set(timelineLineRef.current, { height: 0 });
       gsap.to(timelineLineRef.current, {
         height: "100%",
@@ -355,7 +325,7 @@ export default function ExperienceSection() {
           trigger: sectionRef.current,
           start: "top center",
           end: "bottom bottom",
-          scrub: 1.2 // Smooth scrub
+          scrub: 1.2
         }
       });
     }, sectionRef);
@@ -364,15 +334,15 @@ export default function ExperienceSection() {
   }, []);
 
   return (
-    <section id="experience" ref={sectionRef} className="px-4 sm:px-6 py-20 md:px-10 md:py-32">
+    <section id="experience" ref={sectionRef} className="px-4 sm:px-6 py-16 sm:py-20 md:px-10 md:py-32">
       <div className="mx-auto max-w-7xl">
-        
+
         {/* Header */}
-        <div ref={headingRef} className="mb-12 sm:mb-16">
+        <div ref={headingRef} className="mb-10 sm:mb-16">
           <p className="text-xs uppercase tracking-[0.2em] text-white/50 font-semibold">
             PROFESSIONAL JOURNEY
           </p>
-          <h2 className="mt-2 sm:mt-3 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black 
+          <h2 className="mt-2 sm:mt-3 text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black
             text-white leading-tight" style={{ fontFamily: "Syne, sans-serif" }}>
             Experience & Education
           </h2>
@@ -384,11 +354,10 @@ export default function ExperienceSection() {
         {/* Timeline */}
         <div className="relative">
           {/* Vertical gradient line */}
-          <div className="absolute left-[7px] top-0 h-full w-0.5 bg-transparent">
+          <div className="absolute left-[5px] sm:left-[7px] top-0 h-full w-0.5 bg-transparent">
             <div
               ref={timelineLineRef}
-              className="w-full h-full bg-gradient-to-b from-violet-500 
-              via-cyan-500 to-transparent rounded-full"
+              className="w-full h-full bg-gradient-to-b from-violet-500 via-cyan-500 to-transparent rounded-full"
             />
           </div>
 
@@ -401,7 +370,6 @@ export default function ExperienceSection() {
         </div>
       </div>
 
-      {/* Pulse ring animation */}
       <style jsx>{`
         @keyframes pulseRing {
           0% {
